@@ -1,0 +1,188 @@
+// Cavalese mosque finance data model.
+// Money is always stored as integer cents (20.50 EUR = 2050) to avoid rounding errors.
+
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  ADMIN // users, roles, settings, everything
+  TREASURER // hisab rokkhok: entries, donors, month close
+  MEMBER // view only
+}
+
+enum TxKind {
+  INCOME
+  EXPENSE
+}
+
+enum DonorType {
+  MONTHLY
+  ONE_TIME
+}
+
+enum PaymentMethod {
+  CASH
+  BANK
+  CARD
+  OTHER
+}
+
+enum MonthStatus {
+  OPEN
+  CLOSED
+}
+
+enum DueStatus {
+  UNPAID
+  PARTIAL
+  PAID
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  name         String
+  email        String?  @unique
+  phone        String?  @unique
+  passwordHash String
+  role         Role     @default(MEMBER)
+  active       Boolean  @default(true)
+  donorId      Int?     @unique
+  donor        Donor?   @relation(fields: [donorId], references: [id])
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  transactions Transaction[] @relation("CreatedBy")
+  closedMonths Month[]       @relation("ClosedBy")
+  auditLogs    AuditLog[]
+}
+
+model DonorGroup {
+  id          Int     @id @default(autoincrement())
+  name        String  @unique
+  description String?
+  donors      Donor[]
+}
+
+model Donor {
+  id                 Int         @id @default(autoincrement())
+  name               String
+  phone              String?
+  email              String?
+  groupId            Int?
+  group              DonorGroup? @relation(fields: [groupId], references: [id])
+  type               DonorType   @default(ONE_TIME)
+  monthlyAmountCents Int? // only for MONTHLY donors
+  startMonth         DateTime? // first month a MONTHLY donor owes (day = 1)
+  active             Boolean     @default(true)
+  note               String?
+  createdAt          DateTime    @default(now())
+  updatedAt          DateTime    @updatedAt
+
+  user         User?
+  transactions Transaction[]
+  dues         MonthlyDue[]
+}
+
+model Category {
+  id           Int           @id @default(autoincrement())
+  name         String
+  kind         TxKind
+  active       Boolean       @default(true)
+  transactions Transaction[]
+
+  @@unique([name, kind])
+}
+
+model Fund {
+  id           Int           @id @default(autoincrement())
+  name         String        @unique
+  active       Boolean       @default(true)
+  transactions Transaction[]
+}
+
+model Month {
+  id            Int         @id @default(autoincrement())
+  year          Int
+  month         Int // 1-12
+  status        MonthStatus @default(OPEN)
+  openingCents  Int         @default(0)
+  totalInCents  Int         @default(0)
+  totalOutCents Int         @default(0)
+  closingCents  Int?
+  closedById    Int?
+  closedBy      User?       @relation("ClosedBy", fields: [closedById], references: [id])
+  closedAt      DateTime?
+
+  transactions Transaction[]
+  dues         MonthlyDue[]
+
+  @@unique([year, month])
+}
+
+model Transaction {
+  id          Int           @id @default(autoincrement())
+  kind        TxKind
+  amountCents Int
+  date        DateTime      @db.Date
+  categoryId  Int
+  category    Category      @relation(fields: [categoryId], references: [id])
+  fundId      Int?
+  fund        Fund?         @relation(fields: [fundId], references: [id])
+  donorId     Int?
+  donor       Donor?        @relation(fields: [donorId], references: [id])
+  method      PaymentMethod @default(CASH)
+  note        String?
+  receiptUrl  String?
+  monthId     Int
+  month       Month         @relation(fields: [monthId], references: [id])
+  createdById Int
+  createdBy   User          @relation("CreatedBy", fields: [createdById], references: [id])
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@index([monthId])
+  @@index([donorId])
+}
+
+model MonthlyDue {
+  id            Int       @id @default(autoincrement())
+  donorId       Int
+  donor         Donor     @relation(fields: [donorId], references: [id])
+  monthId       Int
+  month         Month     @relation(fields: [monthId], references: [id])
+  expectedCents Int
+  paidCents     Int       @default(0)
+  status        DueStatus @default(UNPAID)
+
+  @@unique([donorId, monthId])
+}
+
+model AuditLog {
+  id       Int      @id @default(autoincrement())
+  userId   Int?
+  user     User?    @relation(fields: [userId], references: [id])
+  action   String // create | update | delete | close | reopen | login
+  table    String
+  recordId Int?
+  before   Json?
+  after    Json?
+  at       DateTime @default(now())
+
+  @@index([table, recordId])
+}
+
+// Single row (id = 1) of app-wide settings.
+model Setting {
+  id         Int    @id @default(1)
+  mosqueName String @default("Moschea di Cavalese")
+  currency   String @default("EUR")
+  data       Json   @default("{}") // landing page content, prayer times, notices
+}

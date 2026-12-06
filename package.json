@@ -1,0 +1,16 @@
+{
+  "name": "cavalese-mosque",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Cavalese mosque finance (hisab) app: API, web app and landing page",
+  "workspaces": ["apps/*"],
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev:api": "npm run dev -w apps/api",
+    "dev:web": "npm run dev -w apps/web",
+    "dev:landing": "npm run dev -w apps/landing",
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  }
+}
