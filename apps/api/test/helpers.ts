@@ -7,7 +7,7 @@ export const app = createApp();
 
 export async function resetDb() {
   await prisma.$executeRawUnsafe(`
-    TRUNCATE "AuditLog", "MonthlyDue", "Transaction", "Month", "User", "Donor", "DonorGroup", "Category", "Fund", "Setting"
+    TRUNCATE "AuditLog", "DueAllocation", "MonthlyDue", "Transaction", "Month", "User", "Donor", "DonorGroup", "Category", "Fund", "Setting"
     RESTART IDENTITY CASCADE`);
   await prisma.category.createMany({
     data: [

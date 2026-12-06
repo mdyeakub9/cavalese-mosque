@@ -4,6 +4,7 @@ import { prisma, type Prisma } from '../db.js';
 import { audit } from '../lib/audit.js';
 import { canWrite } from '../lib/auth.js';
 import { HttpError, idParam } from '../lib/http.js';
+import { repriceFutureDues, syncDonorDues } from '../lib/ledger.js';
 
 export const donorsRouter = Router();
 
@@ -87,7 +88,7 @@ donorsRouter.get('/:id', async (req, res) => {
         take: 100,
         include: { category: { select: { name: true } } },
       },
-      dues: { orderBy: [{ month: { year: 'desc' } }, { month: { month: 'desc' } }], include: { month: true } },
+      dues: { orderBy: [{ year: 'desc' }, { month: 'desc' }] },
     },
   });
   const totalGivenCents = await prisma.transaction.aggregate({
@@ -101,6 +102,7 @@ donorsRouter.post('/', canWrite, async (req, res) => {
   const body = donorBody.parse(req.body);
   validateMonthly(body);
   const donor = await prisma.donor.create({ data: { ...toData(body), name: body.name } as Prisma.DonorUncheckedCreateInput });
+  await syncDonorDues(prisma, donor.id);
   await audit(prisma, { userId: req.user!.id, action: 'create', table: 'Donor', recordId: donor.id, after: donor });
   res.status(201).json(donor);
 });
@@ -115,6 +117,10 @@ donorsRouter.patch('/:id', canWrite, async (req, res) => {
     startMonth: body.startMonth !== undefined ? body.startMonth : before.startMonth,
   });
   const donor = await prisma.donor.update({ where: { id }, data: toData(body) as Prisma.DonorUncheckedUpdateInput });
+  if (donor.type === 'MONTHLY' && donor.monthlyAmountCents && donor.monthlyAmountCents !== before.monthlyAmountCents) {
+    await repriceFutureDues(prisma, id, donor.monthlyAmountCents);
+  }
+  await syncDonorDues(prisma, id);
   await audit(prisma, { userId: req.user!.id, action: 'update', table: 'Donor', recordId: id, before, after: donor });
   res.json(donor);
 });

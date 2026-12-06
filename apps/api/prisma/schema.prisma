@@ -121,8 +121,10 @@ model Month {
   closedBy      User?       @relation("ClosedBy", fields: [closedById], references: [id])
   closedAt      DateTime?
 
+  cashCountedCents Int? // physical cash counted at closing (reconciliation)
+  note             String?
+
   transactions Transaction[]
-  dues         MonthlyDue[]
 
   @@unique([year, month])
 }
@@ -148,6 +150,8 @@ model Transaction {
   createdAt   DateTime      @default(now())
   updatedAt   DateTime      @updatedAt
 
+  allocations DueAllocation[]
+
   @@index([monthId])
   @@index([donorId])
 }
@@ -156,13 +160,29 @@ model MonthlyDue {
   id            Int       @id @default(autoincrement())
   donorId       Int
   donor         Donor     @relation(fields: [donorId], references: [id])
-  monthId       Int
-  month         Month     @relation(fields: [monthId], references: [id])
+  year          Int
+  month         Int // 1-12
   expectedCents Int
   paidCents     Int       @default(0)
   status        DueStatus @default(UNPAID)
 
-  @@unique([donorId, monthId])
+  allocations DueAllocation[]
+
+  @@unique([donorId, year, month])
+  @@index([year, month, status])
+}
+
+/// Which part of a payment went to which month's due (so edits/deletes can be reversed).
+model DueAllocation {
+  id            Int         @id @default(autoincrement())
+  transactionId Int
+  transaction   Transaction @relation(fields: [transactionId], references: [id], onDelete: Cascade)
+  dueId         Int
+  due           MonthlyDue  @relation(fields: [dueId], references: [id], onDelete: Cascade)
+  cents         Int
+
+  @@index([transactionId])
+  @@index([dueId])
 }
 
 model AuditLog {

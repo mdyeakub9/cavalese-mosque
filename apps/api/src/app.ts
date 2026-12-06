@@ -6,9 +6,13 @@ import { env, isProd } from './env.js';
 import { requireAuth } from './lib/auth.js';
 import { errorHandler } from './lib/http.js';
 import { authRouter } from './routes/auth.js';
+import { dashboardRouter } from './routes/dashboard.js';
 import { donorsRouter } from './routes/donors.js';
+import { duesRouter } from './routes/dues.js';
 import { lookupsRouter } from './routes/lookups.js';
+import { monthsRouter } from './routes/months.js';
 import { settingsRouter } from './routes/settings.js';
+import { transactionsRouter } from './routes/transactions.js';
 import { usersRouter } from './routes/users.js';
 
 export function createApp() {
@@ -29,7 +33,10 @@ export function createApp() {
   api.use('/', lookupsRouter);
   api.use('/donors', donorsRouter);
   api.use('/users', usersRouter);
-  // __PROTECTED_ROUTES__
+  api.use('/transactions', transactionsRouter);
+  api.use('/months', monthsRouter);
+  api.use('/dues', duesRouter);
+  api.use('/dashboard', dashboardRouter);
 
   app.use('/api', api);
   app.use('/api', (_req, res) => res.status(404).json({ error: 'Not found' }));
