@@ -6,7 +6,10 @@ import { env, isProd } from './env.js';
 import { requireAuth } from './lib/auth.js';
 import { errorHandler } from './lib/http.js';
 import { authRouter } from './routes/auth.js';
+import { donorsRouter } from './routes/donors.js';
+import { lookupsRouter } from './routes/lookups.js';
 import { settingsRouter } from './routes/settings.js';
+import { usersRouter } from './routes/users.js';
 
 export function createApp() {
   const app = express();
@@ -23,6 +26,9 @@ export function createApp() {
 
   // Everything below needs a logged-in user.
   api.use(requireAuth);
+  api.use('/', lookupsRouter);
+  api.use('/donors', donorsRouter);
+  api.use('/users', usersRouter);
   // __PROTECTED_ROUTES__
 
   app.use('/api', api);
