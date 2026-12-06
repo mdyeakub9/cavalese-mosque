@@ -1,0 +1,71 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand-50: #ecf7f1;
+  --color-brand-100: #d2ecdf;
+  --color-brand-200: #a6d9c0;
+  --color-brand-300: #6fbf9a;
+  --color-brand-400: #3f9f77;
+  --color-brand-500: #1f805b;
+  --color-brand-600: #156748;
+  --color-brand-700: #0f5132;
+  --color-brand-800: #0b3f28;
+  --color-brand-900: #072a1b;
+
+  --color-gold-100: #fbf1d6;
+  --color-gold-300: #f4d58d;
+  --color-gold-500: #d9a92f;
+  --color-gold-700: #8f6a10;
+
+  --color-surface: #f5f6f2;
+  --color-ink: #0d1f17;
+  --color-muted: #66746c;
+  --color-line: #e6e9e3;
+
+  --color-income: #12805c;
+  --color-expense: #d1453b;
+
+  --radius-card: 1.25rem;
+  --shadow-card: 0 1px 2px rgb(13 31 23 / 0.04), 0 4px 16px rgb(13 31 23 / 0.04);
+  --shadow-float: 0 10px 30px rgb(15 81 50 / 0.35);
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-surface text-ink antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+  input,
+  select,
+  textarea {
+    font-size: 16px; /* stops iOS zoom on focus */
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom), 0.5rem);
+}
+
+@keyframes sheet-in {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@utility animate-sheet {
+  animation: sheet-in 0.28s cubic-bezier(0.32, 0.72, 0, 1);
+}
+@utility animate-fade {
+  animation: fade-in 0.2s ease-out;
+}
