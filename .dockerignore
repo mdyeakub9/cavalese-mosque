@@ -1,0 +1,10 @@
+**/node_modules
+**/dist
+**/.astro
+**/*.tsbuildinfo
+apps/api/src/generated
+.env
+.env.*
+deploy/.env
+deploy/backups
+.git

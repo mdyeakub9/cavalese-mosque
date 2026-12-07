@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: mosque
+          POSTGRES_PASSWORD: change-me
+          POSTGRES_DB: mosque_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U mosque" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://mosque:change-me@localhost:5432/mosque_test
+      TEST_DATABASE_URL: postgresql://mosque:change-me@localhost:5432/mosque_test
+      JWT_SECRET: ci-secret-ci-secret-ci-secret
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: API typecheck
+        run: npm run typecheck -w apps/api
+      - name: API tests
+        run: npm test -w apps/api
+      - name: Build web app
+        run: npm run build -w apps/web
+      - name: Build landing page
+        run: npm run build -w apps/landing
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build images
+        run: |
+          docker build --target api -t mosque-api .
+          docker build --target web -t mosque-web .
