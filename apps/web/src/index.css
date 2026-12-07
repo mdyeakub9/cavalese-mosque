@@ -33,11 +33,22 @@
 }
 
 @layer base {
+  /* App-like on phones: never scroll sideways, no rubber-band that drags the nav bars,
+     no automatic text enlarging. */
+  html,
+  body {
+    overflow-x: clip;
+    overscroll-behavior: none;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
   html {
     -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
   }
   body {
     @apply bg-surface text-ink antialiased;
+    min-width: 0;
     font-feature-settings: 'cv11', 'ss01';
   }
   input,

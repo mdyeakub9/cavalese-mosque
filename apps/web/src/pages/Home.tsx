@@ -28,9 +28,9 @@ export function HomePage() {
   return (
     <div className="space-y-4 px-4 md:px-0">
       <header className="flex items-center justify-between px-1 pt-6 md:pt-8">
-        <div>
+        <div className="min-w-0">
           <p className="text-sm text-muted">{monthName(s.year, s.month)}</p>
-          <h1 className="text-2xl font-bold tracking-tight">{t('home.greeting', { name: user?.name.split(' ')[0] })}</h1>
+          <h1 className="truncate text-2xl font-bold tracking-tight">{t('home.greeting', { name: user?.name.split(' ')[0] })}</h1>
         </div>
         <MobileMenuButton />
       </header>

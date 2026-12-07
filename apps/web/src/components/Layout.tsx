@@ -40,7 +40,7 @@ export function Layout() {
 
   return (
     <EntryCtx.Provider value={(o) => setEntry(o ?? {})}>
-      <div className="min-h-dvh md:flex">
+      <div className="min-h-dvh w-full max-w-full md:flex">
         {/* Desktop sidebar */}
         <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-r border-line bg-white px-4 py-6 md:flex">
           <Brand />
@@ -81,14 +81,14 @@ export function Layout() {
           )}
         </aside>
 
-        <main className="min-w-0 flex-1 pb-28 md:pb-10">
+        <main className="min-w-0 flex-1 overflow-x-clip pt-[env(safe-area-inset-top)] pb-[calc(6.5rem+env(safe-area-inset-bottom))] md:pb-10">
           <div className="mx-auto max-w-3xl md:px-8">
             <Outlet />
           </div>
         </main>
 
         {/* Mobile bottom navigation */}
-        <nav className="pb-safe fixed inset-x-0 bottom-0 z-40 border-t border-line/80 bg-white/90 backdrop-blur-xl md:hidden">
+        <nav className="pb-safe fixed inset-x-0 bottom-0 z-40 border-t border-line/80 bg-white/95 px-[env(safe-area-inset-left)] backdrop-blur-xl md:hidden">
           <div className="mx-auto flex max-w-md items-end justify-around px-2 pt-1.5">
             {items.slice(0, 2).map((i) => <TabLink key={i.to} {...i} />)}
             {canWrite ? (
