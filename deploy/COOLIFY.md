@@ -26,13 +26,13 @@ GitHub e **Install** → repo list theke `cavalese-mosque` select korun.
 
 ## 4. Domain
 
-Services list e **web** er pashe **Domains** e likhun:
+Services list e:
 
-```
-https://mosque.fayancy.com
-```
+- **web** → Domains: `https://mosque.fayancy.com` (sudhu eta, `www` na)
+- **api** → Domains **khali** (kichu likhben na)
+- **db** → khali
 
-`api` ar `db` er domain khali rakhun.
+Domain shudhu **web** e thakbe. api te domain dile "Cannot GET /app" ashe.
 
 ## 5. Environment Variables
 
@@ -54,6 +54,12 @@ https://mosque.fayancy.com
 - Upore deya email/password diye login → More → **Change password**
 
 Database er table, default khat (category) ar admin user prothom start e automatic toiri hoy.
+
+## Somossa hole
+
+- **Bad Gateway**: api ar db er Domains khali kina dekhun, web e `https://mosque.fayancy.com` ache kina, tarpor **Redeploy**.
+- Deploy er por 1-2 minute lage api "healthy" hote, tarpor web chalu hoy.
+- **Logs** tab e `api` er log e `API listening` dekha uchit.
 
 ## Update
 
