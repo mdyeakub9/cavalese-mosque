@@ -24,7 +24,7 @@ export function LoginPage() {
       <div className="relative flex flex-col justify-between overflow-hidden px-6 pb-10 pt-10 text-white md:w-1/2 md:p-14">
         <Pattern />
         <div className="relative flex items-center gap-3">
-          <img src="/favicon.svg" alt="" className="size-11 rounded-2xl ring-1 ring-white/20" />
+          <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" className="size-11 rounded-2xl ring-1 ring-white/20" />
           <div>
             <p className="font-bold">{t('mosque')}</p>
             <p className="text-sm text-white/60">{t('appName')}</p>

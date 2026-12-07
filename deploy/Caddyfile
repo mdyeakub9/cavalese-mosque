@@ -1,32 +1,32 @@
-# Caddy gets HTTPS certificates automatically for both domains.
-# Domains come from deploy/.env (LANDING_DOMAIN, APP_DOMAIN).
+# One domain for everything (set DOMAIN in deploy/.env):
+#   https://DOMAIN/       landing page
+#   https://DOMAIN/app/   web app (login, accounts)
+#   https://DOMAIN/api/   API
+# Caddy gets the HTTPS certificate automatically.
 
-{$LANDING_DOMAIN} {
-	encode zstd gzip
-	root * /srv/landing
-	file_server
-	header {
-		Strict-Transport-Security "max-age=31536000"
-		X-Content-Type-Options nosniff
-		Referrer-Policy strict-origin-when-cross-origin
-	}
-}
-
-{$APP_DOMAIN} {
+{$DOMAIN} {
 	encode zstd gzip
 
 	handle /api/* {
 		reverse_proxy api:3000
 	}
 
-	handle {
-		root * /srv/app
+	redir /app /app/ permanent
+	redir /login /app/login permanent
+
+	handle /app/* {
+		root * /srv
 		# Never cache the service worker / index so updates show up right away.
-		@nocache path /sw.js /index.html /registerSW.js /manifest.webmanifest
+		@nocache path /app/sw.js /app/index.html /app/registerSW.js /app/manifest.webmanifest
 		header @nocache Cache-Control "no-cache"
-		@assets path /assets/*
+		@assets path /app/assets/*
 		header @assets Cache-Control "public, max-age=31536000, immutable"
-		try_files {path} /index.html
+		try_files {path} /app/index.html
+		file_server
+	}
+
+	handle {
+		root * /srv/landing
 		file_server
 	}
 

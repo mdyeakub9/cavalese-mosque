@@ -25,7 +25,7 @@ npm run dev:api                 # http://localhost:3000/api/health
 Web app and landing page in dev (API must be running):
 
 ```bash
-npm run dev:web       # http://localhost:5173  (proxies /api to :3000)
+npm run dev:web       # http://localhost:5173/app/  (proxies /api to :3000)
 npm run dev:landing   # http://localhost:4321
 npm run db:demo -w apps/api   # optional: sample donors and entries (local only!)
 ```

@@ -17,7 +17,7 @@ function Brand() {
   const { t } = useTranslation();
   return (
     <Link to="/" className="flex items-center gap-2.5">
-      <img src="/favicon.svg" alt="" className="size-9" />
+      <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" className="size-9" />
       <div className="leading-tight">
         <p className="text-[15px] font-bold">{t('appName')}</p>
         <p className="text-xs text-muted">{t('mosque')}</p>

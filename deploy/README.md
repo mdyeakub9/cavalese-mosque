@@ -1,33 +1,32 @@
 # Hetzner e deploy (step by step)
 
 Ek ta choto Hetzner Cloud server (CX22 / CAX11, Ubuntu 24.04) e sob kichu Docker diye cholbe:
-`db` (PostgreSQL), `api` (Node), `web` (Caddy: HTTPS + app + landing page).
+`db` (PostgreSQL), `api` (Node), `web` (Caddy: HTTPS, landing `/`, app `/app/`, API `/api/`).
 
 ## 1. Domain (Cloudflare, fayancy.com)
 
-Duita subdomain lagbe, dutoi first-level (jate Cloudflare er free SSL o kaj kore):
+Sob kichu ek tai address e:
 
-| Ki | Address |
+| Address | Ki |
 |---|---|
-| Landing page | `mosque.fayancy.com` |
-| App (login, hisab) | `mosque-app.fayancy.com` |
+| `https://mosque.fayancy.com/` | Landing page |
+| `https://mosque.fayancy.com/app/` | App (login, hisab). Landing er "Login" button ekhane niye jay |
+| `https://mosque.fayancy.com/api/` | Backend API (app nije use kore, alada kichu lagbe na) |
 
-Cloudflare → fayancy.com → **DNS → Records → Add record**, duibar:
+Cloudflare → fayancy.com → **DNS → Records → Add record**, ek bar:
 
 | Type | Name | IPv4 address | Proxy status |
 |---|---|---|---|
 | A | `mosque` | Hetzner server er IP | **DNS only** (grey cloud) |
-| A | `mosque-app` | Hetzner server er IP | **DNS only** (grey cloud) |
 
-Grey cloud rakhle Caddy nije Let's Encrypt theke HTTPS certificate nibe, kono jhamela nai.
+Grey cloud rakhle Caddy nije Let's Encrypt theke HTTPS certificate nibe.
 Check: `ping mosque.fayancy.com` korle server er IP dekhabe.
 
 > Pore orange cloud (Cloudflare proxy) chalu korte chaile: SSL/TLS mode **Full (strict)** din, ar
-> SSL/TLS → Edge Certificates → **Always Use HTTPS = Off** rakhun (na hole certificate renew atke jabe).
-> Shuru te grey cloud-i bhalo.
+> **Always Use HTTPS = Off** rakhun (na hole certificate renew atke jabe).
 
 > Server e already onno kono app (nginx, onno Caddy) port 80/443 use korle ei compose start hobe na.
-> Tokhon oi proxy te ei duita domain `localhost` er notun port e pathate hobe; ami config bole dibo.
+> Tokhon amake bolben, config alada lagbe.
 
 ## 2. Server ready kora (ek bar)
 
@@ -69,7 +68,7 @@ Ja bodlate hobe:
 
 - `POSTGRES_PASSWORD`: lomba random password (`openssl rand -hex 24`)
 - `JWT_SECRET`: `openssl rand -hex 32`
-- `LANDING_DOMAIN=mosque.fayancy.com`, `APP_DOMAIN=mosque-app.fayancy.com` (already set kora ache)
+- `DOMAIN=mosque.fayancy.com` (already set kora ache)
 - `SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD`: prothom admin er login
 
 `DATABASE_URL` ar `WEB_ORIGIN` server e lage na (compose nije banay).
@@ -82,7 +81,7 @@ docker compose exec api node dist/seed.js   # categories + prothom admin (ek bar
 docker compose logs -f api                  # dekhte chaile
 ```
 
-Ekhon https://mosque-app.fayancy.com e login korun (landing: https://mosque.fayancy.com), tarpor **More → Change password** diye admin password bodlan.
+Ekhon https://mosque.fayancy.com e jan, "Login" chap din (ba sorasori https://mosque.fayancy.com/app/), tarpor **More → Change password** diye admin password bodlan.
 Landing page er tottho (IBAN, thikana, namaz time) `apps/landing/src/content.ts` e, `TODO` lekha gula bodlan.
 
 ## 6. Update (notun code ashle)

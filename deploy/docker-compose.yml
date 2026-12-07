@@ -43,8 +43,7 @@ services:
       - "443:443"
       - "443:443/udp"
     environment:
-      LANDING_DOMAIN: ${LANDING_DOMAIN}
-      APP_DOMAIN: ${APP_DOMAIN}
+      DOMAIN: ${DOMAIN}
     volumes:
       - caddy-data:/data
       - caddy-config:/config
