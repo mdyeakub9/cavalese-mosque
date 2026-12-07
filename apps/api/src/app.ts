@@ -17,7 +17,7 @@ import { usersRouter } from './routes/users.js';
 
 export function createApp() {
   const app = express();
-  app.set('trust proxy', 1); // behind Caddy
+  app.set('trust proxy', env.TRUST_PROXY); // behind Caddy (and Coolify)
   app.use(helmet());
   if (!isProd) app.use(cors({ origin: env.WEB_ORIGIN, credentials: true }));
   app.use(express.json({ limit: '1mb' }));

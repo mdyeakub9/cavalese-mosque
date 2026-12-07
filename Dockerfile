@@ -29,7 +29,8 @@ COPY --from=build /app/apps/api/prisma.config.ts ./apps/api/
 WORKDIR /app/apps/api
 USER node
 EXPOSE 3000
-CMD ["sh", "-c", "npx prisma migrate deploy && node dist/index.js"]
+# On every start: apply DB migrations, make sure default categories + first admin exist, then run.
+CMD ["sh", "-c", "npx prisma migrate deploy && node dist/seed.js && node dist/index.js"]
 
 # ---------- Web (Caddy) ----------
 FROM caddy:2-alpine AS web

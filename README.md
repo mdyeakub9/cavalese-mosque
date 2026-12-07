@@ -49,7 +49,9 @@ Money is stored as integer cents (20.50 EUR = `2050`). Every change is written t
 
 ## Deploy
 
-See [deploy/README.md](deploy/README.md): Docker Compose (PostgreSQL + API + Caddy with automatic HTTPS)
+**Coolify (current setup):** see [deploy/COOLIFY.md](deploy/COOLIFY.md). Uses `docker-compose.yaml` in the repo root.
+
+Without Coolify: see [deploy/README.md](deploy/README.md): Docker Compose (PostgreSQL + API + Caddy with automatic HTTPS)
 on one Hetzner server, nightly backups.
 
 ## Open questions (assumed for now)

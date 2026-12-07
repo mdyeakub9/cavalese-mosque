@@ -1,10 +1,19 @@
-# One domain for everything (set DOMAIN in deploy/.env):
+# One domain for everything:
 #   https://DOMAIN/       landing page
 #   https://DOMAIN/app/   web app (login, accounts)
 #   https://DOMAIN/api/   API
-# Caddy gets the HTTPS certificate automatically.
+#
+# SITE_ADDRESS is the domain (Caddy then gets the HTTPS certificate itself),
+# or ":80" when another proxy (Coolify/Traefik) handles HTTPS in front of it.
 
-{$DOMAIN} {
+{
+	servers {
+		# Keep the real visitor IP when running behind Coolify's proxy.
+		trusted_proxies static private_ranges
+	}
+}
+
+{$SITE_ADDRESS} {
 	encode zstd gzip
 
 	handle /api/* {

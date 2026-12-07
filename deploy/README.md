@@ -1,4 +1,6 @@
-# Hetzner e deploy (step by step)
+# Hetzner e deploy, Coolify chara (step by step)
+
+> Server e Coolify thakle ei guide na, [COOLIFY.md](COOLIFY.md) follow korun.
 
 Ek ta choto Hetzner Cloud server (CX22 / CAX11, Ubuntu 24.04) e sob kichu Docker diye cholbe:
 `db` (PostgreSQL), `api` (Node), `web` (Caddy: HTTPS, landing `/`, app `/app/`, API `/api/`).
