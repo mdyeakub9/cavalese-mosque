@@ -1,5 +1,5 @@
 import 'dotenv/config';
-import { defineConfig, env } from 'prisma/config';
+import { defineConfig } from 'prisma/config';
 
 export default defineConfig({
   schema: 'prisma/schema.prisma',
@@ -8,6 +8,7 @@ export default defineConfig({
     seed: 'tsx prisma/seed.ts',
   },
   datasource: {
-    url: env('DATABASE_URL'),
+    // `prisma generate` (e.g. in the Docker build) works without a database, so allow it to be unset there.
+    url: process.env.DATABASE_URL ?? 'postgresql://unset@localhost:5432/unset',
   },
 });
