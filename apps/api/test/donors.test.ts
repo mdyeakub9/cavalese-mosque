@@ -19,6 +19,16 @@ describe('donors and permissions', () => {
     expect(list.body).toHaveLength(1);
   });
 
+  it('editing one field keeps the others (type, role)', async () => {
+    const { agent: admin } = await loginAs('ADMIN');
+    const d = (await admin.post('/api/donors').send({ name: 'Rahim', type: 'MONTHLY', monthlyAmountCents: 2000, startMonth: '2026-11' })).body;
+    const after = (await admin.patch(`/api/donors/${d.id}`).send({ phone: '+39 1' }).expect(200)).body;
+    expect(after.type).toBe('MONTHLY');
+    const u = (await admin.post('/api/users').send({ name: 'T', email: 't@x.it', role: 'TREASURER', password: 'longpassword' })).body;
+    const u2 = (await admin.patch(`/api/users/${u.id}`).send({ name: 'T2' }).expect(200)).body;
+    expect(u2.role).toBe('TREASURER');
+  });
+
   it('monthly donor needs amount and start month', async () => {
     const { agent } = await loginAs('TREASURER');
     await agent.post('/api/donors').send({ name: 'Karim', type: 'MONTHLY' }).expect(400);

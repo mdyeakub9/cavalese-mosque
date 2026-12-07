@@ -13,7 +13,7 @@ const donorBody = z.object({
   phone: z.string().trim().nullish(),
   email: z.string().trim().toLowerCase().email().nullish().or(z.literal('').transform(() => null)),
   groupId: z.number().int().positive().nullish(),
-  type: z.enum(['MONTHLY', 'ONE_TIME']).default('ONE_TIME'),
+  type: z.enum(['MONTHLY', 'ONE_TIME']),
   monthlyAmountCents: z.number().int().positive().nullish(),
   /** "YYYY-MM" — first month a monthly donor owes */
   startMonth: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/).nullish(),
@@ -99,7 +99,8 @@ donorsRouter.get('/:id', async (req, res) => {
 });
 
 donorsRouter.post('/', canWrite, async (req, res) => {
-  const body = donorBody.parse(req.body);
+  // No defaults in the shared schema: on PATCH a missing field must stay unchanged.
+  const body = donorBody.extend({ type: donorBody.shape.type.default('ONE_TIME') }).parse(req.body);
   validateMonthly(body);
   const donor = await prisma.donor.create({ data: { ...toData(body), name: body.name } as Prisma.DonorUncheckedCreateInput });
   await syncDonorDues(prisma, donor.id);

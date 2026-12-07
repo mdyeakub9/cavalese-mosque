@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { CalendarCheck, ChevronRight, FolderTree, Globe, KeyRound, Landmark, LogOut, Settings, Tags, UserCog, Users } from 'lucide-react';
+import { CalendarCheck, ChevronRight, FolderTree, Globe, History, KeyRound, Landmark, LogOut, Settings, Tags, UserCog, Users } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router';
@@ -62,6 +62,7 @@ export function MorePage() {
           <section>
             <h2 className="px-1 pb-2 text-[13px] font-semibold uppercase tracking-wide text-muted">{t('more.admin')}</h2>
             <Card className="divide-y divide-line/70 overflow-hidden">
+              <Row icon={<History className="size-5" />} label={t('audit.title')} to="/admin/audit" />
               <Row icon={<UserCog className="size-5" />} label={t('more.users')} to="/admin/users" />
               <Row icon={<Users className="size-5" />} label={t('more.groups')} to="/admin/groups" />
               <Row icon={<Tags className="size-5" />} label={t('more.categories')} to="/admin/categories" />

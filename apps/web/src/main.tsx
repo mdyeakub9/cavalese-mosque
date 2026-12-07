@@ -17,6 +17,7 @@ import { LoginPage } from './pages/Login';
 import { MonthDetailPage, MonthsPage } from './pages/Months';
 import { CategoriesAdminPage, FundsAdminPage, GroupsAdminPage, MorePage, SettingsAdminPage, UsersAdminPage } from './pages/More';
 import { UnpaidPage } from './pages/Unpaid';
+import { AuditPage } from './pages/Audit';
 
 const queryClient = new QueryClient({
   defaultOptions: { queries: { retry: 1, refetchOnWindowFocus: true, staleTime: 15_000 } },
@@ -54,6 +55,7 @@ createRoot(document.getElementById('root')!).render(
               <Route path="admin/groups" element={<AdminOnly><GroupsAdminPage /></AdminOnly>} />
               <Route path="admin/categories" element={<AdminOnly><CategoriesAdminPage /></AdminOnly>} />
               <Route path="admin/funds" element={<AdminOnly><FundsAdminPage /></AdminOnly>} />
+              <Route path="admin/audit" element={<AdminOnly><AuditPage /></AdminOnly>} />
               <Route path="admin/settings" element={<AdminOnly><SettingsAdminPage /></AdminOnly>} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Route>

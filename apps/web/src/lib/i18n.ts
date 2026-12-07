@@ -67,6 +67,13 @@ const en = {
     users: 'Users and roles', groups: 'Donor groups', categories: 'Categories', funds: 'Funds', settings: 'Mosque settings',
     addUser: 'Add user', mosqueName: 'Mosque name', passwordChanged: 'Password changed',
   },
+  audit: {
+    title: 'Audit log', subtitle: 'Who changed what, and when', empty: 'Nothing recorded yet', more: 'Load more',
+    group: { entries: 'Entries', donors: 'Donors', months: 'Months', users: 'Users', settings: 'Settings', logins: 'Logins' },
+    action: { create: 'added', update: 'edited', delete: 'deleted', close: 'closed', reopen: 'reopened', login: 'logged in' },
+    table: { Transaction: 'entry', Donor: 'donor', Month: 'month', User: 'user', Category: 'category', DonorGroup: 'group', Fund: 'fund', Setting: 'settings' },
+    field: { amountCents: 'Amount', date: 'Date', kind: 'Type', method: 'Paid by', note: 'Note', category: 'Category', donor: 'Donor', fund: 'Fund', name: 'Name', phone: 'Phone', email: 'Email', type: 'Type', monthlyAmountCents: 'Monthly amount', startMonth: 'Since', active: 'Active', role: 'Role', group: 'Group', openingCents: 'Opening' },
+  },
 };
 
 type Dict = typeof en;
@@ -130,6 +137,13 @@ const bn: DeepPartial<Dict> = {
     categories: 'খাত', funds: 'ফান্ড', settings: 'মসজিদের সেটিংস', addUser: 'ইউজার যোগ', mosqueName: 'মসজিদের নাম',
     passwordChanged: 'পাসওয়ার্ড বদলানো হয়েছে',
   },
+  audit: {
+    title: 'অডিট লগ', subtitle: 'কে কখন কী বদলেছে', empty: 'এখনো কিছু নেই', more: 'আরও দেখুন',
+    group: { entries: 'এন্ট্রি', donors: 'দাতা', months: 'মাস', users: 'ইউজার', settings: 'সেটিংস', logins: 'লগইন' },
+    action: { create: 'যোগ করেছেন', update: 'এডিট করেছেন', delete: 'মুছেছেন', close: 'বন্ধ করেছেন', reopen: 'আবার খুলেছেন', login: 'লগইন করেছেন' },
+    table: { Transaction: 'এন্ট্রি', Donor: 'দাতা', Month: 'মাস', User: 'ইউজার', Category: 'খাত', DonorGroup: 'গ্রুপ', Fund: 'ফান্ড', Setting: 'সেটিংস' },
+    field: { amountCents: 'পরিমাণ', date: 'তারিখ', kind: 'ধরন', method: 'কিভাবে', note: 'নোট', category: 'খাত', donor: 'দাতা', fund: 'ফান্ড', name: 'নাম', phone: 'ফোন', email: 'ইমেইল', type: 'ধরন', monthlyAmountCents: 'মাসিক পরিমাণ', startMonth: 'কবে থেকে', active: 'সক্রিয়', role: 'রোল', group: 'গ্রুপ', openingCents: 'শুরুর ব্যালেন্স' },
+  },
 };
 
 const it: DeepPartial<Dict> = {
@@ -191,6 +205,13 @@ const it: DeepPartial<Dict> = {
     newPassword: 'Nuova password (min. 8)', logout: 'Esci', admin: 'Amministrazione', users: 'Utenti e ruoli', groups: 'Gruppi di donatori',
     categories: 'Categorie', funds: 'Fondi', settings: 'Impostazioni moschea', addUser: 'Aggiungi utente', mosqueName: 'Nome della moschea',
     passwordChanged: 'Password cambiata',
+  },
+  audit: {
+    title: 'Registro attività', subtitle: 'Chi ha modificato cosa e quando', empty: 'Ancora nessuna attività', more: 'Carica altro',
+    group: { entries: 'Movimenti', donors: 'Donatori', months: 'Mesi', users: 'Utenti', settings: 'Impostazioni', logins: 'Accessi' },
+    action: { create: 'ha aggiunto', update: 'ha modificato', delete: 'ha eliminato', close: 'ha chiuso', reopen: 'ha riaperto', login: 'ha effettuato l\'accesso' },
+    table: { Transaction: 'movimento', Donor: 'donatore', Month: 'mese', User: 'utente', Category: 'categoria', DonorGroup: 'gruppo', Fund: 'fondo', Setting: 'impostazioni' },
+    field: { amountCents: 'Importo', date: 'Data', kind: 'Tipo', method: 'Pagato con', note: 'Nota', category: 'Categoria', donor: 'Donatore', fund: 'Fondo', name: 'Nome', phone: 'Telefono', email: 'Email', type: 'Tipo', monthlyAmountCents: 'Quota mensile', startMonth: 'Dal', active: 'Attivo', role: 'Ruolo', group: 'Gruppo', openingCents: 'Apertura' },
   },
 };
 

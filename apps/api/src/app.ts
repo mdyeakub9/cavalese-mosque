@@ -5,6 +5,7 @@ import helmet from 'helmet';
 import { env, isProd } from './env.js';
 import { requireAuth } from './lib/auth.js';
 import { errorHandler } from './lib/http.js';
+import { auditRouter } from './routes/audit.js';
 import { authRouter } from './routes/auth.js';
 import { dashboardRouter } from './routes/dashboard.js';
 import { donorsRouter } from './routes/donors.js';
@@ -37,6 +38,7 @@ export function createApp() {
   api.use('/months', monthsRouter);
   api.use('/dues', duesRouter);
   api.use('/dashboard', dashboardRouter);
+  api.use('/audit', auditRouter);
 
   app.use('/api', api);
   app.use('/api', (_req, res) => res.status(404).json({ error: 'Not found' }));

@@ -16,7 +16,7 @@ const base = z.object({
   name: z.string().trim().min(1),
   email: z.string().trim().toLowerCase().email().nullish(),
   phone: z.string().trim().transform((p) => p.replace(/\s+/g, '')).nullish(),
-  role: z.enum(['ADMIN', 'TREASURER', 'MEMBER']).default('MEMBER'),
+  role: z.enum(['ADMIN', 'TREASURER', 'MEMBER']),
   donorId: z.number().int().positive().nullish(),
   active: z.boolean().optional(),
 });
@@ -26,7 +26,7 @@ usersRouter.get('/', async (_req, res) => {
 });
 
 usersRouter.post('/', async (req, res) => {
-  const body = base.extend({ password: z.string().min(8) }).parse(req.body);
+  const body = base.extend({ password: z.string().min(8), role: base.shape.role.default('MEMBER') }).parse(req.body);
   if (!body.email && !body.phone) throw new HttpError(400, 'Email or phone is required');
   const { password, ...data } = body;
   const user = await prisma.user.create({
