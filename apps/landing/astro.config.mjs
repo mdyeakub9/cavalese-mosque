@@ -2,6 +2,6 @@ import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://moscheacavalese.it', // TODO: real domain
+  site: 'https://mosque.fayancy.com',
   vite: { plugins: [tailwindcss()] },
 });

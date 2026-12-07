@@ -3,14 +3,31 @@
 Ek ta choto Hetzner Cloud server (CX22 / CAX11, Ubuntu 24.04) e sob kichu Docker diye cholbe:
 `db` (PostgreSQL), `api` (Node), `web` (Caddy: HTTPS + app + landing page).
 
-## 1. Domain
+## 1. Domain (Cloudflare, fayancy.com)
 
-Domain er DNS e duita **A record** din, dutoi server er IP te:
+Duita subdomain lagbe, dutoi first-level (jate Cloudflare er free SSL o kaj kore):
 
-| Name | Example |
+| Ki | Address |
 |---|---|
-| landing | `moscheacavalese.it` (ar `www`) |
-| app | `app.moscheacavalese.it` |
+| Landing page | `mosque.fayancy.com` |
+| App (login, hisab) | `mosque-app.fayancy.com` |
+
+Cloudflare → fayancy.com → **DNS → Records → Add record**, duibar:
+
+| Type | Name | IPv4 address | Proxy status |
+|---|---|---|---|
+| A | `mosque` | Hetzner server er IP | **DNS only** (grey cloud) |
+| A | `mosque-app` | Hetzner server er IP | **DNS only** (grey cloud) |
+
+Grey cloud rakhle Caddy nije Let's Encrypt theke HTTPS certificate nibe, kono jhamela nai.
+Check: `ping mosque.fayancy.com` korle server er IP dekhabe.
+
+> Pore orange cloud (Cloudflare proxy) chalu korte chaile: SSL/TLS mode **Full (strict)** din, ar
+> SSL/TLS → Edge Certificates → **Always Use HTTPS = Off** rakhun (na hole certificate renew atke jabe).
+> Shuru te grey cloud-i bhalo.
+
+> Server e already onno kono app (nginx, onno Caddy) port 80/443 use korle ei compose start hobe na.
+> Tokhon oi proxy te ei duita domain `localhost` er notun port e pathate hobe; ami config bole dibo.
 
 ## 2. Server ready kora (ek bar)
 
@@ -52,7 +69,7 @@ Ja bodlate hobe:
 
 - `POSTGRES_PASSWORD`: lomba random password (`openssl rand -hex 24`)
 - `JWT_SECRET`: `openssl rand -hex 32`
-- `LANDING_DOMAIN`, `APP_DOMAIN`: apnar domain
+- `LANDING_DOMAIN=mosque.fayancy.com`, `APP_DOMAIN=mosque-app.fayancy.com` (already set kora ache)
 - `SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD`: prothom admin er login
 
 `DATABASE_URL` ar `WEB_ORIGIN` server e lage na (compose nije banay).
@@ -65,7 +82,7 @@ docker compose exec api node dist/seed.js   # categories + prothom admin (ek bar
 docker compose logs -f api                  # dekhte chaile
 ```
 
-Ekhon `https://APP_DOMAIN` e login korun, tarpor **More → Change password** diye admin password bodlan.
+Ekhon https://mosque-app.fayancy.com e login korun (landing: https://mosque.fayancy.com), tarpor **More → Change password** diye admin password bodlan.
 Landing page er tottho (IBAN, thikana, namaz time) `apps/landing/src/content.ts` e, `TODO` lekha gula bodlan.
 
 ## 6. Update (notun code ashle)

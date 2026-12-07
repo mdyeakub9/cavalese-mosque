@@ -12,10 +12,6 @@
 	}
 }
 
-www.{$LANDING_DOMAIN} {
-	redir https://{$LANDING_DOMAIN}{uri} permanent
-}
-
 {$APP_DOMAIN} {
 	encode zstd gzip
 

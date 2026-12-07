@@ -4,7 +4,7 @@
  */
 export const site = {
   name: 'Moschea di Cavalese',
-  appUrl: 'https://app.moscheacavalese.it', // TODO: real app domain
+  appUrl: 'https://mosque-app.fayancy.com',
   address: 'Cavalese (TN), Italia', // TODO: street address
   mapQuery: 'Cavalese, Trentino, Italia', // TODO: exact address for the map
   phone: '+39 000 000 0000', // TODO
