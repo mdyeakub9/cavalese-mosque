@@ -1,0 +1,170 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/noto-sans-bengali';
+import '../styles/global.css';
+import { site, t, type Lang } from '../content';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t[lang];
+const langs: { code: Lang; href: string }[] = [
+  { code: 'it', href: '/' }, { code: 'bn', href: '/bn/' }, { code: 'en', href: '/en/' },
+];
+const prayers = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'] as const;
+const fmtDate = (d: string) =>
+  new Intl.DateTimeFormat(lang === 'bn' ? 'bn-BD-u-nu-latn' : lang === 'it' ? 'it-IT' : 'en-GB', { day: 'numeric', month: 'long' }).format(new Date(d));
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0f5132" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{site.name}</title>
+    <meta name="description" content={s.tagline} />
+    {langs.map((l) => <link rel="alternate" hreflang={l.code} href={new URL(l.href, Astro.site)} />)}
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="absolute inset-x-0 top-0 z-10">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-5">
+        <a href={langs.find((l) => l.code === lang)!.href} class="flex items-center gap-2.5 text-white">
+          <img src="/favicon.svg" alt="" class="size-10 rounded-xl ring-1 ring-white/20" />
+          <span class="font-bold">{site.name}</span>
+        </a>
+        <div class="flex items-center gap-2">
+          <nav class="hidden gap-1 rounded-full bg-white/10 p-1 text-sm backdrop-blur sm:flex">
+            {langs.map((l) => (
+              <a href={l.href} class:list={['rounded-full px-3 py-1.5', l.code === lang ? 'bg-white font-semibold text-brand-800' : 'text-white/80 hover:text-white']}>{t[l.code].lang}</a>
+            ))}
+          </nav>
+          <a href={site.appUrl} class="rounded-full bg-gold-300 px-4 py-2 text-sm font-semibold text-brand-900 hover:bg-gold-500">{s.login}</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-brand-700 via-brand-800 to-brand-900 pb-28 pt-32 text-white sm:pb-36 sm:pt-40">
+      <svg class="pointer-events-none absolute inset-0 h-full w-full opacity-[0.07]" aria-hidden="true">
+        <defs><pattern id="star" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M32 4l7 16 16-7-7 16 16 7-16 7 7 16-16-7-7 16-7-16-16 7 7-16-16-7 16-7-7-16 16 7z" fill="none" stroke="white" stroke-width="1.2"/></pattern></defs>
+        <rect width="100%" height="100%" fill="url(#star)" />
+      </svg>
+      <div class="relative mx-auto max-w-6xl px-5">
+        <p class="font-serif text-3xl text-gold-300"><span dir="rtl" lang="ar">ٱلسَّلَامُ عَلَيْكُمْ</span></p>
+        <h1 class="mt-4 max-w-3xl text-5xl font-bold leading-[1.05] tracking-tight sm:text-7xl">{s.welcome}</h1>
+        <p class="mt-5 max-w-xl text-lg text-white/75 sm:text-xl">{s.tagline}</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#donate" class="rounded-full bg-gold-300 px-6 py-3.5 font-semibold text-brand-900 shadow-lg shadow-black/20 hover:bg-gold-500">{s.donate}</a>
+          <a href="#prayer" class="rounded-full bg-white/10 px-6 py-3.5 font-semibold text-white ring-1 ring-white/25 backdrop-blur hover:bg-white/20">{s.prayerTimes}</a>
+        </div>
+        <nav class="mt-8 flex gap-1 text-sm sm:hidden">
+          {langs.map((l) => (
+            <a href={l.href} class:list={['rounded-full px-3 py-1.5', l.code === lang ? 'bg-white font-semibold text-brand-800' : 'text-white/80']}>{t[l.code].lang}</a>
+          ))}
+        </nav>
+      </div>
+    </section>
+
+    <!-- Prayer times card overlapping hero -->
+    <section id="prayer" class="relative mx-auto -mt-20 max-w-6xl px-5">
+      <div class="grid gap-4 md:grid-cols-3">
+        <div class="rounded-3xl bg-white p-6 shadow-xl shadow-brand-900/5 ring-1 ring-line md:col-span-2">
+          <h2 class="text-xl font-bold">{s.prayerTimes}</h2>
+          <div class="mt-5 grid grid-cols-5 gap-2">
+            {prayers.map((p) => (
+              <div class="rounded-2xl bg-surface px-2 py-4 text-center">
+                <p class="text-xs font-medium text-muted sm:text-sm">{s[p]}</p>
+                <p class="mt-1 text-lg font-bold tabular-nums sm:text-2xl">{site.prayers[p]}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div class="rounded-3xl bg-gold-300 p-6 text-brand-900 shadow-xl shadow-brand-900/5">
+          <h2 class="text-xl font-bold">{s.jumma}</h2>
+          <div class="mt-5 flex gap-6">
+            <div><p class="text-sm opacity-75">{s.khutbah}</p><p class="text-3xl font-bold tabular-nums">{site.jumma.khutbah}</p></div>
+            <div><p class="text-sm opacity-75">{s.salah}</p><p class="text-3xl font-bold tabular-nums">{site.jumma.salah}</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Donate -->
+    <section id="donate" class="mx-auto max-w-6xl px-5 py-20">
+      <div class="max-w-2xl">
+        <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">{s.donate}</h2>
+        <p class="mt-3 text-lg text-muted">{s.donateText}</p>
+      </div>
+      <div class="mt-10 grid gap-4 md:grid-cols-3">
+        <div class="rounded-3xl bg-white p-6 ring-1 ring-line md:col-span-2">
+          <p class="text-sm font-semibold uppercase tracking-wide text-brand-500">{s.bank}</p>
+          <p class="mt-3 break-all font-mono text-xl font-semibold sm:text-2xl" id="iban">{site.iban}</p>
+          <p class="mt-2 text-muted">{s.holder}: {site.ibanHolder}</p>
+          <button id="copy" data-copied={s.copied} class="mt-5 rounded-full bg-brand-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-800">{s.copy}</button>
+        </div>
+        <div class="grid gap-4">
+          <div class="rounded-3xl bg-white p-6 ring-1 ring-line">
+            <p class="text-sm font-semibold uppercase tracking-wide text-brand-500">{s.cash}</p>
+            <p class="mt-2 text-muted">{s.cashText}</p>
+          </div>
+          <div class="rounded-3xl bg-brand-50 p-6">
+            <p class="text-sm font-semibold uppercase tracking-wide text-brand-700">{s.monthly}</p>
+            <p class="mt-2 text-brand-900/80">{s.monthlyText}</p>
+          </div>
+        </div>
+      </div>
+      <p class="mt-6 flex items-center gap-2 text-sm text-muted">
+        <svg class="size-4 text-brand-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        {s.transparency}
+      </p>
+    </section>
+
+    <!-- Notices + visit -->
+    <section class="mx-auto grid max-w-6xl gap-4 px-5 pb-20 md:grid-cols-2">
+      <div class="rounded-3xl bg-white p-6 ring-1 ring-line">
+        <h2 class="text-xl font-bold">{s.notices}</h2>
+        <ul class="mt-4 space-y-3">
+          {site.notices.map((n) => (
+            <li class="flex gap-4 rounded-2xl bg-surface p-4">
+              <span class="shrink-0 text-sm font-semibold text-brand-700">{fmtDate(n.date)}</span>
+              <span>{n[lang]}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="overflow-hidden rounded-3xl bg-white ring-1 ring-line">
+        <div class="p-6">
+          <h2 class="text-xl font-bold">{s.visit}</h2>
+          <p class="mt-2 text-muted">{site.address}</p>
+          <p class="mt-1 text-muted">{s.contact}: <a class="font-medium text-brand-700" href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a> · <a class="font-medium text-brand-700" href={`mailto:${site.email}`}>{site.email}</a></p>
+        </div>
+        <iframe
+          title="Map"
+          class="h-64 w-full border-0"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src={`https://www.openstreetmap.org/export/embed.html?bbox=11.43,46.27,11.48,46.30&layer=mapnik`}
+        ></iframe>
+      </div>
+    </section>
+
+    <footer class="border-t border-line">
+      <div class="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-8 text-sm text-muted sm:flex-row sm:justify-between">
+        <p>© {new Date().getFullYear()} {site.name} · {s.footer}</p>
+        <p>{s.privacy}</p>
+      </div>
+    </footer>
+
+    <script>
+      const btn = document.getElementById('copy');
+      btn?.addEventListener('click', async () => {
+        const iban = document.getElementById('iban')?.textContent?.replace(/\s/g, '') ?? '';
+        await navigator.clipboard.writeText(iban);
+        const old = btn.textContent;
+        btn.textContent = btn.dataset.copied ?? 'OK';
+        setTimeout(() => (btn.textContent = old), 1500);
+      });
+    </script>
+  </body>
+</html>

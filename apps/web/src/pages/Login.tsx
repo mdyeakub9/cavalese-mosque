@@ -31,7 +31,7 @@ export function LoginPage() {
           </div>
         </div>
         <div className="relative mt-10 md:mt-0">
-          <p className="font-serif text-3xl text-gold-300" dir="rtl">بِسْمِ ٱللَّٰهِ</p>
+          <p className="font-serif text-3xl text-gold-300"><span dir="rtl" lang="ar">بِسْمِ ٱللَّٰهِ</span></p>
           <h1 className="mt-3 max-w-sm text-[34px] font-bold leading-[1.1] tracking-tight md:text-5xl">{t('login.subtitle')}</h1>
         </div>
       </div>
